@@ -1,0 +1,24 @@
+name = "dosviajerosalinfinito-web"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [
+  { pattern = "dosviajerosalinfinito.com", custom_domain = true },
+  { pattern = "www.dosviajerosalinfinito.com", custom_domain = true },
+]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+# Solo el formulario y www pasan por el Worker; el resto se sirve directo (gratis e ilimitado).
+run_worker_first = ["/api/*"]
+
+[vars]
+CONTACT_FROM = "formulario@dosviajerosalinfinito.com"
+
+# Manda el formulario a CONTACT_TO, una dirección verificada en Email Routing (secreto).
+[[send_email]]
+name = "EMAIL"
+
+[observability]
+enabled = true
