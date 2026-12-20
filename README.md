@@ -18,7 +18,7 @@ npm run dev     # sitio local en http://localhost:8787 (el mail se simula)
 ## Puesta en marcha (una sola vez, en el panel de Cloudflare)
 
 1. **Mail del dominio (Email Routing).** Entrá a Compute → Email Service → Email Routing y activalo para `dosviajerosalinfinito.com`. Agregá tu Gmail como dirección de destino y verificala con el mail que te llega. Creá una regla para `hola@dosviajerosalinfinito.com` que reenvíe a esa dirección.
-2. **Antispam (Turnstile).** Entrá a Turnstile → Add widget, con el dominio `dosviajerosalinfinito.com` y el modo Managed. Copiá la **site key** (es pública) y reemplazá `TURNSTILE_SITE_KEY` en `public/index.html`. La **secret key** no va en el repo (paso 3).
+2. **Antispam (Turnstile).** Entrá a Turnstile → Add widget, con el dominio `dosviajerosalinfinito.com` y el modo Managed. Copiá la **site key** (es pública) (ya está en `public/index.html`). La **secret key** no va en el repo (paso 3).
 3. **Conectar el repo (Workers Builds).** Entrá a Workers & Pages → Create → Import a repository, elegí este repo y usá el comando de deploy `npx wrangler deploy`. En el Worker, en Settings → Variables and Secrets, agregá dos secretos:
    - `TURNSTILE_SECRET`: la secret key de Turnstile.
    - `CONTACT_TO`: la dirección verificada del paso 1, a donde llegan los pedidos.
