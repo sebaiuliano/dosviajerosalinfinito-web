@@ -33,9 +33,37 @@ describe("validar", () => {
     const v = validar(form({ ...base, nombre: "Ana\nBcc: x@y.com" }));
     expect(v.ok && v.c.nombre).toBe("Ana Bcc: x@y.com");
   });
+  it("el celular es opcional", () => {
+    const v = validar(form({ ...base, pais: "+54", celular: "" }));
+    expect(v.ok && [v.c.pais, v.c.celular]).toEqual(["", ""]);
+  });
+  it("normaliza un celular argentino con 0 y 15", () => {
+    for (const cel of ["011 15 1234-5678", "11 1234 5678", "(011) 15-1234-5678", "9 11 1234 5678"]) {
+      const v = validar(form({ ...base, pais: "+54", celular: cel }));
+      expect(v.ok && v.c.celular).toBe("1112345678");
+    }
+    const v = validar(form({ ...base, pais: "+54", celular: "0351 15 123 4567" }));
+    expect(v.ok && v.c.celular).toBe("3511234567");
+  });
+  it("rechaza un celular con letras o muy corto", () => {
+    expect(validar(form({ ...base, pais: "+54", celular: "llamame" })).ok).toBe(false);
+    expect(validar(form({ ...base, pais: "+54", celular: "1234" })).ok).toBe(false);
+  });
+  it("un código de país desconocido pasa a +54", () => {
+    const v = validar(form({ ...base, pais: "+999", celular: "11 1234 5678" }));
+    expect(v.ok && v.c.pais).toBe("+54");
+  });
 });
 
 describe("armarMail", () => {
+  it("incluye el celular y su link de WhatsApp", () => {
+    const v = validar(form({ ...base, pais: "+54", celular: "11 15 1234 5678" }));
+    if (!v.ok) throw new Error();
+    expect(armarMail(v.c).text).toContain("Celular: +54 1112345678 · WhatsApp: https://wa.me/5491112345678");
+    const u = validar(form({ ...base, pais: "+598", celular: "99 123 456" }));
+    if (!u.ok) throw new Error();
+    expect(armarMail(u.c).text).toContain("https://wa.me/59899123456");
+  });
   it("arma asunto y cuerpo", () => {
     const v = validar(form(base));
     if (!v.ok) throw new Error();

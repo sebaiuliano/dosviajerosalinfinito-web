@@ -35,6 +35,23 @@ input,select,textarea,button{font:inherit}
 section[id],#inicio{scroll-margin-top:80px}
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
 .reel-card{transition:transform .2s}.reel-card:hover{transform:translateY(-4px)}
+.enviar{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;min-width:180px;padding:0 30px;border:0;border-radius:999px;background:#f6a35c;color:#1a0f05;font:600 17px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(246,163,92,.35);transition:transform .15s,box-shadow .2s,background .2s,filter .2s}
+.enviar:hover{transform:translateY(-1px);box-shadow:0 14px 36px rgba(246,163,92,.45)}.enviar:active{transform:translateY(0)}
+.enviar:focus-visible{outline:3px solid #15202b;outline-offset:3px}
+.enviar-ico{transition:transform .2s}.enviar:hover .enviar-ico{transform:translateX(3px)}
+.enviar-spin{display:none;width:18px;height:18px;border:2.5px solid rgba(26,15,5,.25);border-top-color:#1a0f05;border-radius:50%;animation:girar .7s linear infinite}
+.enviar[aria-busy=true]{cursor:progress;filter:saturate(.85);transform:none}.enviar[aria-busy=true] .enviar-spin{display:block}.enviar[aria-busy=true] .enviar-ico{display:none}
+@keyframes girar{to{transform:rotate(360deg)}}
+#contacto-form.enviado>:not(.contacto-ok){display:none!important}
+.contacto-ok{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:40px 8px}
+.contacto-ok[hidden]{display:none}
+.contacto-ok:not([hidden]){animation:aparecer .45s cubic-bezier(.2,.8,.2,1)}
+.ok-check{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}.ok-check path{stroke-dasharray:40;stroke-dashoffset:40;animation:trazo .4s .25s ease-out forwards}
+@keyframes aparecer{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes trazo{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.contacto-ok:not([hidden]),.ok-check{animation:none}.ok-check path{animation:none;stroke-dashoffset:0}.enviar-spin{animation-duration:1.6s}}
+@media (max-width:640px){.enviar{justify-self:stretch}}
 #contacto-estado.ok{color:#1f7a4d}#contacto-estado.error{color:#b3261e}
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -205,16 +222,18 @@ section[id],#inicio{scroll-margin-top:80px}
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; font-size: clamp(32px, 3.8vw, 48px)">Pedí tu código o escribinos</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #c9d4dd">Contanos cuándo viajan y cuántos son. Te mandamos el código de la app o te ayudamos a armar el viaje.</p>
 </div>
-<form id="contacto-form" action="/api/contacto" method="post" style="flex: 999 1 460px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; background: #ffffff; color: #15202b; border-radius: 24px; padding: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.4)">
+<form id="contacto-form" action="/api/contacto" method="post" style="position: relative; flex: 999 1 460px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; background: #ffffff; color: #15202b; border-radius: 24px; padding: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.4)">
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500">Nombre<input type="text" name="nombre" required maxlength="100" autocomplete="name" style="height: 50px; padding: 0 16px; border: 1px solid #7f8993; border-radius: 12px; background: #ffffff; color: #15202b"></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500">Email<input type="email" name="email" required maxlength="200" autocomplete="email" style="height: 50px; padding: 0 16px; border: 1px solid #7f8993; border-radius: 12px; background: #ffffff; color: #15202b"></label>
+<div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500"><label for="cf-celular">Celular <span style="font-weight: 400; color: #5b6670">(opcional)</span></label><div style="display: flex; gap: 8px"><select name="pais" aria-label="Código de país" autocomplete="tel-country-code" style="flex: none; width: 100px; height: 50px; padding: 0 16px; border: 1px solid #7f8993; border-radius: 12px; background: #ffffff; color: #15202b"><option value="+54">🇦🇷 +54</option><option value="+598">🇺🇾 +598</option><option value="+56">🇨🇱 +56</option><option value="+595">🇵🇾 +595</option><option value="+591">🇧🇴 +591</option><option value="+51">🇵🇪 +51</option><option value="+57">🇨🇴 +57</option><option value="+52">🇲🇽 +52</option><option value="+55">🇧🇷 +55</option><option value="+34">🇪🇸 +34</option><option value="+1">🇺🇸 +1</option></select><input id="cf-celular" type="tel" name="celular" inputmode="tel" maxlength="40" autocomplete="tel-national" placeholder="11 1234 5678" aria-describedby="cf-celular-ayuda" style="flex: 1; min-width: 0; height: 50px; padding: 0 16px; border: 1px solid #7f8993; border-radius: 12px; background: #ffffff; color: #15202b"></div><span id="cf-celular-ayuda" style="font-size: 13px; font-weight: 400; color: #5b6670; line-height: 1.45">Código de área y número, sin 0 ni 15. Si querés armar el viaje con nosotros, por WhatsApp nos organizamos mucho más rápido.</span></div>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500">Fechas del viaje<input type="text" name="fechas" maxlength="100" placeholder="Ej.: julio 2027" style="height: 50px; padding: 0 16px; border: 1px solid #7f8993; border-radius: 12px; background: #ffffff; color: #15202b"></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500">Cuántos viajan<input type="text" name="viajeros" maxlength="100" placeholder="Ej.: 2 adultos y 2 chicos" style="height: 50px; padding: 0 16px; border: 1px solid #7f8993; border-radius: 12px; background: #ffffff; color: #15202b"></label>
 <label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500">¿Qué necesitás?<select name="motivo" style="height: 50px; padding: 0 16px; border: 1px solid #7f8993; border-radius: 12px; background: #ffffff; color: #15202b"><option>Usar la app</option><option>Ayuda para armar el viaje</option><option>Otra cosa</option></select></label>
 <label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500">Mensaje (opcional)<textarea name="mensaje" rows="4" maxlength="2000" style="padding: 12px 16px; border: 1px solid #7f8993; border-radius: 12px; background: #ffffff; color: #15202b; resize: vertical"></textarea></label>
 <div class="cf-turnstile" data-sitekey="0x4AAAAAAG5c7QzLcCX30pXf" style="grid-column: 1 / -1"></div>
 <input type="text" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px">
-<button class="cta" type="submit" style="grid-column: 1 / -1; justify-self: start; height: 54px; padding: 0 32px; border: 0; border-radius: 999px; background: #15202b; color: #ffffff; font-size: 16px; font-weight: 600; cursor: pointer">Enviar</button>
+<button class="cta enviar" type="submit"><span class="enviar-spin" aria-hidden="true"></span><span class="enviar-txt">Enviar</span><svg class="enviar-ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+<div class="contacto-ok" role="status" hidden><svg class="ok-check" aria-hidden="true" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#e6f4ec"/><path d="M20 33l8 8 16-17" fill="none" stroke="#1f7a4d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 class="ok-titulo" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; color: #15202b">¡Listo!</h3><p class="ok-texto" style="margin: 0; font-size: 16px; line-height: 1.55; color: #3c4750; max-width: 380px">Recibimos tu mensaje. Te respondemos por mail.</p><button type="button" class="ok-otra" style="margin-top: 4px; background: none; border: 0; padding: 8px 0; color: #15202b; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Enviar otra consulta</button></div>
 <p id="contacto-estado" role="status" style="grid-column: 1 / -1; margin: 0; font-size: 15px; min-height: 1.4em"></p>
 </form>
 </div>
@@ -234,19 +253,32 @@ section[id],#inicio{scroll-margin-top:80px}
 (function(){
   var f=document.getElementById('contacto-form'), st=document.getElementById('contacto-estado');
   if(!f) return;
+  var b=f.querySelector('button[type=submit]'), txt=b.querySelector('.enviar-txt');
+  var ok=f.querySelector('.contacto-ok'), okTit=ok.querySelector('.ok-titulo'), okTxt=ok.querySelector('.ok-texto');
+  function ocupado(si){ b.disabled=si; b.setAttribute('aria-busy', si?'true':'false'); txt.textContent=si?'Enviando…':'Enviar'; }
   f.addEventListener('submit', function(e){
     e.preventDefault();
-    var b=f.querySelector('button[type=submit]'); b.disabled=true;
-    st.className=''; st.textContent='Enviando…';
-    fetch('/api/contacto',{method:'POST',body:new FormData(f)})
+    if(b.disabled) return;
+    var datos=new FormData(f), nombre=String(datos.get('nombre')||'').trim().split(/\s+/)[0], cel=String(datos.get('celular')||'').trim();
+    ocupado(true); st.className=''; st.textContent='';
+    fetch('/api/contacto',{method:'POST',body:datos})
       .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})
       .then(function(x){
-        if(x.ok){ st.className='ok'; st.textContent='¡Listo! Te respondemos por mail.'; f.reset(); }
-        else { st.className='error'; st.textContent=(x.j&&x.j.mensaje)||'No pudimos enviarlo. Probá de nuevo en un rato.'; }
+        if(x.ok){
+          okTit.textContent=nombre?('¡Listo, '+nombre+'!'):'¡Listo!';
+          okTxt.textContent=cel?'Recibimos tu mensaje. Te escribimos por WhatsApp o por mail.':'Recibimos tu mensaje. Te respondemos por mail.';
+          f.reset(); ok.hidden=false; f.classList.add('enviado');
+          var y=f.getBoundingClientRect().top; if(y<0) f.scrollIntoView({block:'start'});
+          ok.querySelector('.ok-otra').focus({preventScroll:true});
+        } else { st.className='error'; st.textContent=(x.j&&x.j.mensaje)||'No pudimos enviarlo. Probá de nuevo en un rato.'; }
         if(window.turnstile) try{turnstile.reset();}catch(_){}
       })
       .catch(function(){ st.className='error'; st.textContent='No pudimos enviarlo. Revisá tu conexión y probá de nuevo.'; })
-      .finally(function(){ b.disabled=false; });
+      .finally(function(){ ocupado(false); });
+  });
+  ok.querySelector('.ok-otra').addEventListener('click', function(){
+    ok.hidden=true; f.classList.remove('enviado'); st.className=''; st.textContent='';
+    var n=f.querySelector('[name=nombre]'); if(n) n.focus();
   });
 })();
 </script>

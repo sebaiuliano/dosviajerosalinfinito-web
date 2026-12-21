@@ -21,27 +21,55 @@ export interface Contacto {
   viajeros: string;
   motivo: string;
   mensaje: string;
+  /** Código de país del celular («+54»); vacío si no dejó celular. */
+  pais: string;
+  /** Celular sin el código de país, solo dígitos (código de área + número); opcional. */
+  celular: string;
 }
 
 const MOTIVOS = ["Usar la app", "Ayuda para armar el viaje", "Otra cosa"];
-const LIMITES: Record<keyof Contacto, number> = { nombre: 100, email: 200, fechas: 100, viajeros: 100, motivo: 50, mensaje: 2000 };
+const LIMITES: Record<keyof Contacto, number> = { nombre: 100, email: 200, fechas: 100, viajeros: 100, motivo: 50, mensaje: 2000, pais: 5, celular: 40 };
+/** Códigos de país del selector del formulario. */
+export const PAISES = ["+54", "+598", "+56", "+595", "+591", "+51", "+57", "+52", "+55", "+34", "+1"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** Valida el formulario. Devuelve el contacto limpio o el mensaje de error para la persona. */
 export function validar(form: FormData): { ok: true; c: Contacto } | { ok: false; mensaje: string } {
   const get = (k: string) => String(form.get(k) ?? "").replace(/\r/g, "").trim();
   if (get("sitio")) return { ok: false, mensaje: "No pudimos enviarlo." }; // campo trampa para bots
-  const c: Contacto = { nombre: get("nombre"), email: get("email"), fechas: get("fechas"), viajeros: get("viajeros"), motivo: get("motivo"), mensaje: get("mensaje") };
+  const c: Contacto = { nombre: get("nombre"), email: get("email"), fechas: get("fechas"), viajeros: get("viajeros"), motivo: get("motivo"), mensaje: get("mensaje"), pais: get("pais"), celular: get("celular") };
   if (!c.nombre) return { ok: false, mensaje: "Contanos tu nombre." };
   if (!EMAIL_RE.test(c.email)) return { ok: false, mensaje: "Revisá el mail: no parece válido." };
   for (const k of Object.keys(LIMITES) as (keyof Contacto)[]) {
     if (c[k].length > LIMITES[k]) return { ok: false, mensaje: "Algún campo es demasiado largo." };
   }
   if (!MOTIVOS.includes(c.motivo)) c.motivo = "Otra cosa";
+  // Celular (opcional): se guardan solo los dígitos; en Argentina sin el 0 del área ni el 15.
+  if (c.celular) {
+    if (!PAISES.includes(c.pais)) c.pais = "+54";
+    if (/[^\d\s().-]/.test(c.celular)) return { ok: false, mensaje: "Revisá el celular: solo números." };
+    let d = c.celular.replace(/\D/g, "");
+    if (c.pais === "+54") {
+      d = d.replace(/^0/, "").replace(/^9(?=\d{10}$)/, "");
+      // «11 15 1234 5678»: el 15 va después del código de área (2 a 4 dígitos); sin él quedan 10 dígitos.
+      const k = d.length === 12 ? [2, 3, 4].find((i) => d.slice(i, i + 2) === "15") : undefined;
+      if (k !== undefined) d = d.slice(0, k) + d.slice(k + 2);
+    }
+    if (d.length < 6 || d.length > 14) return { ok: false, mensaje: "Revisá el celular: poné el código de área y el número." };
+    c.celular = d;
+  } else {
+    c.pais = "";
+  }
   // Una sola línea en los campos que van al asunto o a encabezados.
   c.nombre = c.nombre.replace(/\n/g, " ");
   c.email = c.email.replace(/\n/g, "");
   return { ok: true, c };
+}
+
+/** Link de WhatsApp del celular (en Argentina los celulares llevan un 9 después del 54). */
+export function whatsapp(c: Contacto): string {
+  const pais = c.pais.slice(1);
+  return `https://wa.me/${pais}${c.pais === "+54" ? "9" : ""}${c.celular}`;
 }
 
 export function armarMail(c: Contacto): { subject: string; text: string } {
@@ -52,6 +80,7 @@ export function armarMail(c: Contacto): { subject: string; text: string } {
       `Email: ${c.email}`,
       `Fechas del viaje: ${c.fechas || "—"}`,
       `Cuántos viajan: ${c.viajeros || "—"}`,
+      `Celular: ${c.celular ? `${c.pais} ${c.celular} · WhatsApp: ${whatsapp(c)}` : "—"}`,
       `Qué necesita: ${c.motivo}`,
       "",
       c.mensaje || "(sin mensaje)",
