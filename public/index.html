@@ -31,6 +31,15 @@ input,select,textarea,button{font:inherit}
 .ip-status{height:12cqw;display:flex;align-items:center;justify-content:space-between;padding:0 7.5cqw 0 9cqw;color:#15202b;font:600 4.6cqw/1 Inter,system-ui,sans-serif;position:relative}
 .ip-status svg{width:auto;height:3.6cqw}.ip-icons{display:flex;gap:1.6cqw;align-items:center}
 .ip-island{position:absolute;left:50%;top:2.8cqw;transform:translateX(-50%);width:31cqw;height:8.6cqw;border-radius:5cqw;background:#000}
+.blog-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}
+.post{display:flex;flex-direction:column;background:#fff;border:1px solid #e6e1d7;border-radius:20px;overflow:hidden;color:#15202b;text-decoration:none;box-shadow:0 12px 32px rgba(21,32,43,.06);transition:transform .25s,box-shadow .25s}
+.post:hover{color:#15202b;transform:translateY(-4px);box-shadow:0 20px 44px rgba(21,32,43,.12)}
+.post img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#f1eee7}
+.post div{display:flex;flex-direction:column;gap:8px;padding:20px 22px 24px}
+.post span{font-size:14px;color:#5b6670}
+.post h3{margin:0;font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.post p{margin:0;font-size:16px;line-height:1.55;color:#5b6670}
+@media (prefers-reduced-motion:reduce){.post{transition:none}.post:hover{transform:none}}
 @media (max-width: 640px){.nav-link{display:none}.site-header>div{flex-wrap:nowrap!important}.brand-name{font-size:15px!important}.site-header .cta{padding:10px 14px!important;font-size:14px;white-space:nowrap}}
 section[id],#inicio{scroll-margin-top:80px}
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
@@ -141,6 +150,7 @@ section[id],#inicio{scroll-margin-top:80px}
 <a href="#app" style="color: #c9d4dd; text-decoration: none; padding: 12px 0" class="nav-link">La app</a>
 <a href="#nosotros" style="color: #c9d4dd; text-decoration: none; padding: 12px 0" class="nav-link">Quiénes somos</a>
 <a href="#redes" style="color: #c9d4dd; text-decoration: none; padding: 12px 0" class="nav-link">Redes</a>
+<a href="/blog/" style="color: #c9d4dd; text-decoration: none; padding: 12px 0" class="nav-link">Blog</a>
 <a class="cta" href="#contacto" style="background: #f6a35c; color: #1a0f05; text-decoration: none; font-weight: 600; padding: 11px 20px; border-radius: 999px; box-shadow: 0 0 24px rgba(246,163,92,.35)">Quiero la app</a>
 </nav>
 </div>
@@ -262,20 +272,17 @@ section[id],#inicio{scroll-margin-top:80px}
 </div>
 </section>
 
-<section id="blog" hidden style="padding: 104px 24px">
+<!-- Se muestra sola con los últimos 3 artículos de /blog/ultimos.json (los publica el repo del blog). -->
+<section id="blog" hidden style="padding: 104px 24px 0">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 24px">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #8a3d08"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #f6a35c; box-shadow: 0 0 12px 2px rgba(246,163,92,.7)"></span>Próximamente</p>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; font-size: clamp(32px, 3.8vw, 48px)">Del blog</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #5b6670">Lo que conviene saber antes de viajar a Disney y Universal.</p>
 </div>
-<a href="https://blog.dosviajerosalinfinito.com" style="font-weight: 600; padding: 12px 0">Ver todos los posts</a>
+<a href="/blog/" style="font-weight: 600; padding: 12px 0">Ver todos los artículos</a>
 </div>
-<div style="display: flex; gap: 20px; overflow-x: auto; padding: 4px 4px 24px">
-<article style="flex: 0 0 300px; background: #ffffff; border: 1px solid #e6e1d7; border-radius: 20px; overflow: hidden; box-shadow: 0 12px 32px rgba(21,32,43,.06)"><div style="aspect-ratio: 16 / 9; background: #f1eee7"></div><div style="padding: 20px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-size: 13px; color: #5b6670">[Fecha] · [Categoría]</p><h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.35">[Título del post más reciente]</h3></div></article>
-<article style="flex: 0 0 300px; background: #ffffff; border: 1px solid #e6e1d7; border-radius: 20px; overflow: hidden; box-shadow: 0 12px 32px rgba(21,32,43,.06)"><div style="aspect-ratio: 16 / 9; background: #f1eee7"></div><div style="padding: 20px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-size: 13px; color: #5b6670">[Fecha] · [Categoría]</p><h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.35">[Título del segundo post]</h3></div></article>
-<article style="flex: 0 0 300px; background: #ffffff; border: 1px solid #e6e1d7; border-radius: 20px; overflow: hidden; box-shadow: 0 12px 32px rgba(21,32,43,.06)"><div style="aspect-ratio: 16 / 9; background: #f1eee7"></div><div style="padding: 20px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-size: 13px; color: #5b6670">[Fecha] · [Categoría]</p><h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.35">[Título del tercer post]</h3></div></article>
-</div>
+<div id="blog-lista" class="blog-lista"></div>
 </div>
 </section>
 
@@ -379,6 +386,24 @@ function wait(){const [n,m,s]=waits[wi%3];wt.style.opacity=0;setTimeout(()=>{wt.
  const mx=Math.max(...s);bars.forEach((b,j)=>b.style.height=(4+18*s[j]/mx)+'px');wi++;}
 wait();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(wait,3200);
 }
+</script>
+<script>
+// Últimos artículos del blog. Si no hay artículos o falla la carga, la sección queda oculta.
+(function(){
+  var s=document.getElementById('blog'), l=document.getElementById('blog-lista');
+  function el(tag,txt){ var e=document.createElement(tag); if(txt) e.textContent=txt; return e; }
+  fetch('/blog/ultimos.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(ps){
+    if(!ps.length) return;
+    ps.slice(0,3).forEach(function(p){
+      var a=el('a'), i=el('img'), d=el('div');
+      a.className='post'; a.href=p.url;
+      i.src=p.image; i.alt=p.imageAlt||''; i.width=800; i.height=500; i.loading='lazy';
+      d.append(el('span',p.dateText), el('h3',p.title), el('p',p.description));
+      a.append(i,d); l.append(a);
+    });
+    s.hidden=false;
+  }).catch(function(){});
+})();
 </script>
 </body>
 </html>

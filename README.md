@@ -3,6 +3,7 @@
 Landing de **Dos viajeros al infinito** (Seba y Juli) y de la app Devali. Es un Cloudflare Worker con archivos estáticos:
 
 - `public/`: la página (`index.html`), privacidad (`privacidad.html`) e imágenes (`assets/`). Se sirven directo, sin pasar por el Worker.
+- La sección **Del blog** se llena sola con los últimos 3 artículos publicados (`/blog/ultimos.json`, que genera el repo del blog). Si no hay ninguno, no se muestra.
 - `src/index.ts`: solo atiende `POST /api/contacto`. Valida el formulario, chequea Turnstile (antispam) y manda el pedido por mail a una dirección verificada.
 - `wrangler.toml`: dominio `dosviajerosalinfinito.com` (y `www`), binding `ASSETS` y binding de mail `EMAIL`.
 
