@@ -1,6 +1,6 @@
 # dosviajerosalinfinito.com
 
-Landing de **Dos viajeros al infinito** (Seba y Juli) y de la app Devali. Es un Cloudflare Worker con archivos estáticos:
+Landing de **Dos viajeros al infinito** (Seba y Juli) y de la app DVALI. Es un Cloudflare Worker con archivos estáticos:
 
 - `public/`: la página (`index.html`), privacidad (`privacidad.html`) e imágenes (`assets/`). Se sirven directo, sin pasar por el Worker.
 - La sección **Del blog** se llena sola con los últimos 3 artículos publicados (`/blog/ultimos.json`, que genera el repo del blog). Si no hay ninguno, no se muestra.
