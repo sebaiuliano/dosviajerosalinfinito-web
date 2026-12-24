@@ -22,3 +22,8 @@ name = "EMAIL"
 
 [observability]
 enabled = true
+
+# Previews de cada PR: Cloudflare arma el sitio con los cambios de la rama, para detectar errores antes de publicar.
+# No heredan nada de producción. A propósito no tienen el binding EMAIL ni los secretos: un preview no puede mandar mails reales.
+[previews.vars]
+CONTACT_FROM = "formulario@dosviajerosalinfinito.com"
