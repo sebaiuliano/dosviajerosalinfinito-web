@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { armarMail, validar } from "../src/index";
+import worker, { armarMail, validar } from "../src/index";
 
 const form = (o: Record<string, string>) => {
   const f = new FormData();
@@ -70,5 +70,13 @@ describe("armarMail", () => {
     const m = armarMail(v.c);
     expect(m.subject).toBe("Web: Usar la app · Ana");
     expect(m.text).toContain("Fechas del viaje: julio 2027");
+  });
+});
+
+describe("www", () => {
+  it("redirige al dominio principal en https, con ruta y parámetros", async () => {
+    const r = await worker.fetch(new Request("http://www.dosviajerosalinfinito.com/privacidad?a=1"), {} as never);
+    expect(r.status).toBe(301);
+    expect(r.headers.get("location")).toBe("https://dosviajerosalinfinito.com/privacidad?a=1");
   });
 });

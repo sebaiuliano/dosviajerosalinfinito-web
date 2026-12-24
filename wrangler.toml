@@ -10,8 +10,8 @@ routes = [
 [assets]
 directory = "./public"
 binding = "ASSETS"
-# Solo el formulario y www pasan por el Worker; el resto se sirve directo (gratis e ilimitado).
-run_worker_first = ["/api/*"]
+# Las páginas pasan por el Worker para que www redirija al dominio principal; las imágenes se sirven directo (gratis e ilimitado).
+run_worker_first = ["/*", "!/assets/*"]
 
 [vars]
 CONTACT_FROM = "formulario@dosviajerosalinfinito.com"
