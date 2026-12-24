@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://dosviajerosalinfinito.com/sitemap.xml
 Sitemap: https://dosviajerosalinfinito.com/blog/sitemap-index.xml
