@@ -4,7 +4,7 @@ Landing de **Dos viajeros al infinito** (Seba y Juli) y de la app DVALI. Es un C
 
 - `public/`: la página (`index.html`), privacidad (`privacidad.html`) e imágenes (`assets/`). Las imágenes se sirven directo, sin pasar por el Worker.
 - La sección **Del blog** se llena sola con los últimos 3 artículos publicados (`/blog/ultimos.json`, que genera el repo del blog). Si no hay ninguno, no se muestra.
-- `src/index.ts`: redirige `www` al dominio principal (301) y atiende `POST /api/contacto`. Valida el formulario, chequea Turnstile (antispam) y manda el pedido por mail a una dirección verificada.
+- `src/index.ts`: redirige `www` al dominio principal (301) y atiende la lista de DVALI. `POST /api/lista` valida el mail, chequea Turnstile (antispam) y manda la anotación por mail a una dirección verificada. `POST /api/lista/celular` manda después si usa iPhone o Android; se habilita con un pase firmado que devuelve la primera llamada y vence en 1 hora.
 - `wrangler.toml`: dominio `dosviajerosalinfinito.com` (y `www`), binding `ASSETS` y binding de mail `EMAIL`.
 
 ## Desarrollo
@@ -22,7 +22,7 @@ npm run dev     # sitio local en http://localhost:8787 (el mail se simula)
 2. **Antispam (Turnstile).** Entrá a Turnstile → Add widget, con el dominio `dosviajerosalinfinito.com` y el modo Managed. Copiá la **site key** (es pública) (ya está en `public/index.html`). La **secret key** no va en el repo (paso 3).
 3. **Conectar el repo (Workers Builds).** Entrá a Workers & Pages → Create → Import a repository, elegí este repo y usá el comando de deploy `npx wrangler deploy`. En el Worker, en Settings → Variables and Secrets, agregá dos secretos:
    - `TURNSTILE_SECRET`: la secret key de Turnstile.
-   - `CONTACT_TO`: la dirección verificada del paso 1, a donde llegan los pedidos.
+   - `CONTACT_TO`: la dirección verificada del paso 1, a donde llegan las anotaciones.
 4. **Listo.** El primer deploy crea `dosviajerosalinfinito.com` y `www` con su certificado HTTPS automático. Desde ahí, cada push a `main` publica solo.
 5. **Opcional: estadísticas sin cookies.** En Web Analytics, agregá el sitio.
 
