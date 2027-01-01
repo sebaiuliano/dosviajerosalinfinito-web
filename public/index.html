@@ -550,6 +550,17 @@ wait();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(wa
 (function(){
   var s=document.getElementById('blog'), l=document.getElementById('blog-lista');
   function el(tag,txt){ var e=document.createElement(tag); if(txt) e.textContent=txt; return e; }
+  // La sección aparece tarde y empuja lo que está debajo. Si la persona venía de un link a una sección (#contacto, #preguntas)
+  // y todavía no movió la página por su cuenta, se la vuelve a llevar a esa sección.
+  var movio=false;
+  ['wheel','touchmove','keydown','pointerdown'].forEach(function(t){ addEventListener(t,function(){ movio=true; },{passive:true}); });
+  addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('a[href^="#"]')) movio=false; });
+  function mostrar(){
+    var d=!movio&&location.hash.length>1&&document.getElementById(location.hash.slice(1));
+    var llego=d&&Math.abs(d.getBoundingClientRect().top-parseFloat(getComputedStyle(d).scrollMarginTop))<4;
+    s.hidden=false;
+    if(d) d.scrollIntoView({behavior:llego?'instant':'auto'});
+  }
   fetch('/blog/ultimos.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(ps){
     if(!ps.length) return;
     ps.slice(0,3).forEach(function(p){
@@ -559,7 +570,7 @@ wait();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(wa
       d.append(el('span',p.dateText), el('h3',p.title), el('p',p.description));
       a.append(i,d); l.append(a);
     });
-    s.hidden=false;
+    mostrar();
   }).catch(function(){});
 })();
 </script>
