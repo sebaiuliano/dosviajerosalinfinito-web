@@ -4,7 +4,7 @@ Landing de **Dos viajeros al infinito** (Seba y Juli) y de la app DVALI. Es un C
 
 - `public/`: la página (`index.html`), privacidad (`privacidad.html`) e imágenes (`assets/`). Las imágenes se sirven directo, sin pasar por el Worker.
 - La sección **Del blog** se llena sola con los últimos 3 artículos publicados (`/blog/ultimos.json`, que genera el repo del blog). Si no hay ninguno, no se muestra.
-- `src/index.ts`: redirige `www` al dominio principal (301) y atiende la lista de DVALI. `POST /api/lista` valida el mail, chequea Turnstile (antispam) y manda la anotación por mail a una dirección verificada. `POST /api/lista/celular` manda después si usa iPhone o Android; se habilita con un pase firmado que devuelve la primera llamada y vence en 1 hora.
+- `src/index.ts`: redirige `www` al dominio principal (301) y atiende el formulario, que sirve para anotarse en la lista de DVALI o hacer una consulta. `POST /api/lista` valida el mail, chequea Turnstile (antispam) y manda la anotación por mail a una dirección verificada. `POST /api/lista/celular` manda después si usa iPhone o Android; se habilita con un pase firmado que devuelve la primera llamada y vence en 1 hora. `POST /api/consulta` manda la consulta por mail, con la persona como dirección de respuesta. El link `/#contacto` abre el formulario para anotarse y `/#consulta`, para consultar.
 - `wrangler.toml`: dominio `dosviajerosalinfinito.com` (y `www`), binding `ASSETS` y binding de mail `EMAIL`.
 
 ## Desarrollo

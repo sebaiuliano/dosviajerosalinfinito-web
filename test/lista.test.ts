@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import worker, { crearPase, leerPase, mailAnotacion, validar } from "../src/index";
+import worker, { crearPase, leerPase, mailAnotacion, mailConsulta, validar, validarConsulta } from "../src/index";
 
 const form = (o: Record<string, string>) => {
   const f = new FormData();
@@ -78,6 +78,40 @@ describe("POST /api/lista", () => {
     expect((await pedir("/api/lista/celular", { celular: "iPhone", pase: "x.y" }, env)).status).toBe(400);
     const pase = await crearPase(base.email, SECRETO, Date.now());
     expect((await pedir("/api/lista/celular", { celular: "Nokia", pase }, env)).status).toBe(400);
+    expect(env.EMAIL.send).not.toHaveBeenCalled();
+  });
+});
+
+describe("consulta", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const consulta = { ...base, mensaje: "Hola\n¿Qué pase me conviene?" };
+  const pedir = (datos: Record<string, string>, env: unknown) =>
+    worker.fetch(new Request("https://dosviajerosalinfinito.com/api/consulta", { method: "POST", body: form(datos) }), env as never);
+  const entorno = () => ({ EMAIL: { send: vi.fn(async () => ({})) }, TURNSTILE_SECRET: SECRETO, CONTACT_TO: "a@b.com", CONTACT_FROM: "c@d.com" });
+
+  it("exige el mensaje, con un máximo, y un mail válido", () => {
+    expect(validarConsulta(form(consulta)).ok).toBe(true);
+    expect(validarConsulta(form({ ...consulta, mensaje: "  \n " })).ok).toBe(false);
+    expect(validarConsulta(form({ ...consulta, mensaje: "x".repeat(2001) })).ok).toBe(false);
+    expect(validarConsulta(form({ ...consulta, email: "ana@" })).ok).toBe(false);
+    expect(validarConsulta(form({ ...consulta, sitio: "http://spam" })).ok).toBe(false);
+  });
+  it("el mail conserva los saltos de línea del mensaje, y el asunto no lo incluye", () => {
+    expect(mailConsulta(consulta)).toEqual({
+      subject: "Consulta desde la web: ana@example.com",
+      text: "Email: ana@example.com\nCuándo viaja: julio 2027\n\nHola\n¿Qué pase me conviene?",
+    });
+  });
+  it("la manda con la persona como dirección de respuesta", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ success: true })));
+    const env = entorno();
+    expect((await pedir({ ...consulta, "cf-turnstile-response": "t" }, env)).status).toBe(200);
+    expect(env.EMAIL.send).toHaveBeenCalledWith(expect.objectContaining({ to: "a@b.com", replyTo: "ana@example.com" }));
+  });
+  it("no manda nada si Turnstile no lo aprueba", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ success: false })));
+    const env = entorno();
+    expect((await pedir({ ...consulta, "cf-turnstile-response": "t" }, env)).status).toBe(400);
     expect(env.EMAIL.send).not.toHaveBeenCalled();
   });
 });
