@@ -136,9 +136,9 @@ section[id],#inicio,#consulta{scroll-margin-top:80px}
 .enviar-spin{display:none;width:18px;height:18px;border:2.5px solid rgba(26,15,5,.25);border-top-color:#1a0f05;border-radius:50%;animation:girar .7s linear infinite}
 .enviar[aria-busy=true]{cursor:progress;filter:saturate(.85);transform:none}.enviar[aria-busy=true] .enviar-spin{display:block}.enviar[aria-busy=true] .enviar-ico{display:none}
 @keyframes girar{to{transform:rotate(360deg)}}
-.motivo{grid-column:1/-1;margin:0;padding:4px;border:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:14px;background:#efeae0}
+.motivo{grid-column:1/-1;margin:0;padding:4px;border:0;min-width:0;display:grid;grid-template-columns:auto auto;gap:4px;border-radius:14px;background:#efeae0}
 .motivo legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.motivo label{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 4px;border-radius:10px;text-align:center;font-size:15px;font-weight:600;color:#3c4750;cursor:pointer;transition:background .2s,color .2s}
+.motivo label{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 4px;border-radius:10px;text-align:center;font-size:clamp(13px,3.6vw,15px);font-weight:600;color:#3c4750;cursor:pointer;transition:background .2s,color .2s}
 .motivo input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
 .motivo label:has(:checked){background:#fff;color:#15202b;box-shadow:0 2px 8px rgba(21,32,43,.12)}
 .motivo label:has(:focus-visible){outline:3px solid #0a5c8a;outline-offset:2px}
