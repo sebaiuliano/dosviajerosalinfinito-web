@@ -126,7 +126,7 @@ input,select,textarea,button{font:inherit}
 .cel-btn{flex:1 1 130px;min-height:50px;border:1px solid #7f8993;border-radius:12px;background:#fff;color:#15202b;font-weight:600;cursor:pointer}.cel-btn:hover{border-color:#15202b;background:#f6f4ef}.cel-btn:disabled{opacity:.6;cursor:progress}.cel-btn:focus-visible{outline:3px solid #15202b;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.faq summary svg{transition:none}}
 @media (max-width: 640px){.menu{display:block}.nav-link,.cta-largo{display:none}.site-header nav{flex-wrap:nowrap!important;gap:6px!important}.site-header>div{flex-wrap:nowrap!important}.site-header>div{padding:12px 16px!important;gap:8px!important}.site-header>div>a{gap:8px!important;min-width:0}.site-header>div>a img{width:46px!important}.brand-name{font-size:14px!important;line-height:1.2}#contacto-form{padding:22px!important}.enviar{padding:0 16px;white-space:nowrap}.site-header .cta{padding:10px 14px!important;font-size:14px;white-space:nowrap}}
-section[id],#inicio{scroll-margin-top:80px}
+section[id],#inicio,#consulta{scroll-margin-top:80px}
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
 .reel-card{transition:transform .2s}.reel-card:hover{transform:translateY(-4px)}
 .enviar{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;min-width:180px;padding:0 30px;border:0;border-radius:999px;background:#f6a35c;color:#1a0f05;font:600 17px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(246,163,92,.35);transition:transform .15s,box-shadow .2s,background .2s,filter .2s}
@@ -136,6 +136,13 @@ section[id],#inicio{scroll-margin-top:80px}
 .enviar-spin{display:none;width:18px;height:18px;border:2.5px solid rgba(26,15,5,.25);border-top-color:#1a0f05;border-radius:50%;animation:girar .7s linear infinite}
 .enviar[aria-busy=true]{cursor:progress;filter:saturate(.85);transform:none}.enviar[aria-busy=true] .enviar-spin{display:block}.enviar[aria-busy=true] .enviar-ico{display:none}
 @keyframes girar{to{transform:rotate(360deg)}}
+.motivo{grid-column:1/-1;margin:0;padding:4px;border:0;min-width:0;display:grid;grid-template-columns:auto auto;gap:4px;border-radius:14px;background:#efeae0}
+.motivo legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.motivo label{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 4px;border-radius:10px;text-align:center;font-size:clamp(13px,3.6vw,15px);font-weight:600;color:#3c4750;cursor:pointer;transition:background .2s,color .2s}
+.motivo input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.motivo label:has(:checked){background:#fff;color:#15202b;box-shadow:0 2px 8px rgba(21,32,43,.12)}
+.motivo label:has(:focus-visible){outline:3px solid #0a5c8a;outline-offset:2px}
+.campo-mensaje[hidden]{display:none!important}
 #contacto-form.enviado>:not(.contacto-ok){display:none!important}
 .contacto-ok{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:40px 8px}
 .contacto-ok[hidden]{display:none}
@@ -361,7 +368,7 @@ section[id],#inicio{scroll-margin-top:80px}
 <p style="margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #0a5c8a"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #f6a35c; box-shadow: 0 0 12px 2px rgba(246,163,92,.7)"></span>Quiénes somos</p>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; font-size: clamp(34px, 4.2vw, 54px)">Somos Seba y Juli</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.7; color: #5b6670">Hicimos DVALI porque ningún plan fijo sobrevive a un día de parque: cierra una atracción, crece una fila o viene tormenta, y hay que volver a pensar todo.</p>
-<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; color: #15202b">También somos agentes de viaje, especializados en Disney y Universal. Pagás lo mismo que comprando por tu cuenta, con nuestra asesoría y la app incluida. <a href="mailto:hola@dosviajerosalinfinito.com?subject=Consulta%20por%20mi%20viaje%20a%20Orlando" style="font-weight: 600; text-underline-offset: 3px">Consultanos por tu viaje</a></p>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; color: #15202b">También somos agentes de viaje, especializados en Disney y Universal. Pagás lo mismo que comprando por tu cuenta, con nuestra asesoría y la app incluida. <a href="#consulta" style="font-weight: 600; text-underline-offset: 3px">Consultanos por tu viaje</a></p>
 </div>
 </div>
 </section>
@@ -419,24 +426,28 @@ section[id],#inicio{scroll-margin-top:80px}
 </div>
 </section>
 
+<!-- #contacto abre el formulario en «Quiero la app» y #consulta en «Tengo una duda» (lo enlaza el blog). -->
+<div id="consulta"></div>
 <section id="contacto" style="padding: 104px 24px 112px">
 <div style="max-width: 1200px; margin: 0 auto; position: relative; overflow: hidden; border-radius: 32px; color: #ffffff; background-color: #0b1016; background-image: radial-gradient(ellipse 70% 60% at 12% 10%, #14293a 0%, rgba(20,41,58,0) 70%), radial-gradient(ellipse 60% 60% at 90% 95%, #2b2048 0%, rgba(43,32,72,0) 70%)">
 <svg aria-hidden="true" width="100%" height="100%" style="position: absolute; inset: 0; pointer-events: none"><circle class="tw" cx="92.8%" cy="52.8%" r="1" fill="#ffffff" opacity="0.93"/><circle cx="24.8%" cy="10.9%" r="0.8" fill="#ffffff" opacity="0.44"/><circle cx="97.2%" cy="10.9%" r="2" fill="#ffffff" opacity="0.78"/><circle cx="64.7%" cy="76.5%" r="1" fill="#ffffff" opacity="0.4"/><circle class="tw" cx="77.7%" cy="0.1%" r="0.8" fill="#ffffff" opacity="0.49"/><circle cx="92.0%" cy="64.6%" r="1" fill="#ffffff" opacity="0.93"/><circle cx="62.6%" cy="52.8%" r="1" fill="#ffffff" opacity="0.77"/><circle cx="11.2%" cy="7.0%" r="1.2" fill="#ffffff" opacity="0.92"/><circle class="tw" cx="19.2%" cy="26.1%" r="2" fill="#ffffff" opacity="0.71"/><circle cx="1.0%" cy="30.2%" r="1" fill="#ffffff" opacity="0.52"/><circle cx="31.6%" cy="83.9%" r="0.8" fill="#ffffff" opacity="0.64"/><circle cx="23.5%" cy="24.7%" r="1" fill="#ffffff" opacity="0.77"/><circle class="tw" cx="30.7%" cy="2.2%" r="1" fill="#ffffff" opacity="0.88"/><circle cx="64.7%" cy="8.1%" r="0.8" fill="#ffffff" opacity="0.75"/><circle cx="92.5%" cy="22.7%" r="0.6" fill="#ffffff" opacity="0.77"/><circle cx="71.8%" cy="36.2%" r="1" fill="#ffffff" opacity="0.47"/><circle class="tw" cx="79.7%" cy="73.9%" r="1.2" fill="#ffffff" opacity="0.39"/><circle cx="49.6%" cy="20.0%" r="2" fill="#ffffff" opacity="0.84"/><circle cx="23.1%" cy="22.1%" r="2" fill="#ffffff" opacity="0.88"/><circle cx="10.9%" cy="62.4%" r="1.2" fill="#ffffff" opacity="0.46"/><circle class="tw" cx="22.3%" cy="41.7%" r="1.6" fill="#ffffff" opacity="0.38"/><circle cx="59.5%" cy="92.2%" r="0.6" fill="#ffffff" opacity="0.48"/><circle cx="97.4%" cy="14.2%" r="0.6" fill="#ffffff" opacity="0.78"/><circle cx="18.4%" cy="45.0%" r="1.6" fill="#ffffff" opacity="0.88"/><circle class="tw" cx="73.3%" cy="99.8%" r="0.8" fill="#ffffff" opacity="0.55"/><circle cx="18.6%" cy="93.6%" r="1.6" fill="#ffffff" opacity="0.63"/><circle cx="31.2%" cy="72.5%" r="2" fill="#ffffff" opacity="0.57"/><circle cx="33.2%" cy="16.9%" r="0.6" fill="#ffffff" opacity="0.4"/><circle class="tw" cx="8.1%" cy="42.0%" r="0.6" fill="#ffffff" opacity="0.69"/><circle cx="75.9%" cy="38.0%" r="2" fill="#ffffff" opacity="0.84"/><circle cx="82.2%" cy="43.2%" r="0.6" fill="#ffffff" opacity="0.77"/><circle cx="19.6%" cy="54.2%" r="1" fill="#ffffff" opacity="0.47"/><circle class="tw" cx="36.4%" cy="89.7%" r="0.6" fill="#ffffff" opacity="0.73"/><circle cx="24.8%" cy="62.5%" r="1" fill="#ffffff" opacity="0.37"/><circle cx="3.5%" cy="6.3%" r="0.6" fill="#ffffff" opacity="0.5"/><circle cx="74.7%" cy="89.9%" r="1" fill="#ffffff" opacity="0.57"/><circle class="tw" cx="33.5%" cy="95.4%" r="0.6" fill="#ffffff" opacity="0.51"/><circle cx="71.7%" cy="31.6%" r="1" fill="#ffffff" opacity="0.53"/><circle cx="72.2%" cy="59.6%" r="2" fill="#ffffff" opacity="0.73"/><circle cx="94.3%" cy="2.4%" r="0.8" fill="#ffffff" opacity="0.41"/></svg>
 <img class="contact-planet" src="/assets/planeta.webp" alt="" style="position: absolute; width: 360px; right: -90px; top: -90px; opacity: .9">
 <div style="position: relative; padding: 56px clamp(24px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; font-size: clamp(32px, 3.8vw, 48px)">La única fila que te vamos a pedir que hagas</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #c9d4dd">Dejanos tu mail y cuándo viajás. Te avisamos cuando puedas probar DVALI.</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; font-size: clamp(32px, 3.8vw, 48px)" id="contacto-titulo">La única fila que te vamos a pedir que hagas</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #c9d4dd" id="contacto-bajada">Dejanos tu mail y cuándo viajás. Te avisamos cuando puedas probar DVALI.</p>
 </div>
 <form id="contacto-form" action="/api/lista" method="post" style="position: relative; flex: 999 1 min(100%, 460px); min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; background: #ffffff; color: #15202b; border-radius: 24px; padding: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.4)">
+<fieldset class="motivo"><legend>¿Qué necesitás?</legend><label><input type="radio" name="motivo" value="app" checked>Quiero la app</label><label><input type="radio" name="motivo" value="consulta">Tengo una duda</label></fieldset>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500">Email<input type="email" name="email" required maxlength="200" autocomplete="email" style="box-sizing: border-box; width: 100%; height: 50px; padding: 0 16px; border: 1px solid #7f8993; border-radius: 12px; background: #ffffff; color: #15202b"></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500">¿Cuándo viajás?<input type="text" name="fechas" maxlength="100" placeholder="Ej.: julio 2027" style="box-sizing: border-box; width: 100%; height: 50px; padding: 0 16px; border: 1px solid #7f8993; border-radius: 12px; background: #ffffff; color: #15202b"></label>
+<label class="campo-mensaje" hidden style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500">Tu consulta<textarea name="mensaje" required disabled maxlength="2000" rows="5" placeholder="Contanos qué estás planeando o qué duda tenés" style="box-sizing: border-box; width: 100%; padding: 14px 16px; border: 1px solid #7f8993; border-radius: 12px; background: #ffffff; color: #15202b; font: inherit; font-size: 16px; font-weight: 400; line-height: 1.5; resize: vertical"></textarea></label>
 <div class="cf-turnstile" data-sitekey="0x4AAAAAAG5c7QzLcCX30pXf" style="grid-column: 1 / -1"></div>
 <input type="text" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px">
 <button class="cta enviar" type="submit"><span class="enviar-spin" aria-hidden="true"></span><span class="enviar-txt">Anotarme en la lista</span><svg class="enviar-ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
 <div class="contacto-ok" role="status" hidden><svg class="ok-check" aria-hidden="true" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#e6f4ec"/><path d="M20 33l8 8 16-17" fill="none" stroke="#1f7a4d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 class="ok-titulo" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; color: #15202b">¡Ya estás en la lista!</h3><p class="ok-texto" style="margin: 0; font-size: 16px; line-height: 1.55; color: #3c4750; max-width: 380px">Te escribimos cuando puedas probarla. ¿Qué celular vas a llevar al parque?</p><div class="ok-cel" style="display: flex; flex-wrap: wrap; gap: 12px; width: 100%; max-width: 340px; margin-top: 8px"><button type="button" class="cel-btn" data-cel="iPhone">iPhone</button><button type="button" class="cel-btn" data-cel="Android">Android</button></div></div>
 <p id="contacto-estado" role="status" style="grid-column: 1 / -1; margin: 0; font-size: 15px; min-height: 1.4em"></p>
-<p class="aviso" style="grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 1.5; color: #5b6670">Usamos tu mail solo para avisarte de la app. <a href="/privacidad">Privacidad</a></p>
+<p class="aviso" style="grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 1.5; color: #5b6670"><span id="contacto-aviso">Usamos tu mail solo para avisarte de la app.</span> <a href="/privacidad">Privacidad</a></p>
 </form>
 </div>
 </div>
@@ -457,8 +468,27 @@ section[id],#inicio{scroll-margin-top:80px}
   if(!f) return;
   var b=f.querySelector('button[type=submit]'), txt=b.querySelector('.enviar-txt');
   var ok=f.querySelector('.contacto-ok'), okTxt=ok.querySelector('.ok-texto'), okCel=ok.querySelector('.ok-cel'), pase='';
+  var okTit=ok.querySelector('.ok-titulo'), campo=f.querySelector('.campo-mensaje'), msj=campo.querySelector('textarea'), modo='app';
+  var tit=document.getElementById('contacto-titulo'), baj=document.getElementById('contacto-bajada'), av=document.getElementById('contacto-aviso');
+  var T={
+    app:{url:'/api/lista', titulo:tit.textContent, bajada:baj.textContent, aviso:av.textContent, boton:txt.textContent, enviando:'Anotándote…', okTitulo:okTit.textContent, okTexto:okTxt.textContent},
+    consulta:{url:'/api/consulta', titulo:'Contanos de tu viaje', bajada:'Escribinos tu duda sobre Disney o Universal y te respondemos por mail.', aviso:'Usamos tu mail solo para responderte.', boton:'Enviar consulta', enviando:'Enviando…', okTitulo:'¡Recibimos tu consulta!', okTexto:'Te respondemos por mail.'}
+  };
+  function elegir(m){
+    var consulta=m==='consulta';
+    modo=m; f.action=T[m].url; f.elements.motivo.value=m;
+    tit.textContent=T[m].titulo; baj.textContent=T[m].bajada; av.textContent=T[m].aviso; txt.textContent=T[m].boton;
+    campo.hidden=!consulta; msj.disabled=!consulta; st.textContent='';
+    f.classList.remove('enviado'); ok.hidden=true;
+  }
+  f.addEventListener('change', function(e){ if(e.target.name==='motivo') elegir(e.target.value); });
+  // Los links a #contacto y #consulta eligen el motivo, también si ya estabas en esa sección.
+  function segunLink(h){ if(!b.disabled&&(h==='#contacto'||h==='#consulta')) elegir(h==='#consulta'?'consulta':'app'); }
+  document.addEventListener('click', function(e){ var a=e.target.closest('a[href^="#"]'); if(a) segunLink(a.getAttribute('href')); });
+  addEventListener('hashchange', function(){ segunLink(location.hash); });
+  segunLink(location.hash);
   var FALLO='No pudimos enviarlo. Revisá tu conexión y probá de nuevo.';
-  function ocupado(si){ b.disabled=si; b.setAttribute('aria-busy', si?'true':'false'); txt.textContent=si?'Anotándote…':'Anotarme en la lista'; }
+  function ocupado(si){ b.disabled=si; b.setAttribute('aria-busy', si?'true':'false'); txt.textContent=si?T[modo].enviando:T[modo].boton; }
   function enviar(url,datos){
     return fetch(url,{method:'POST',body:datos})
       .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})
@@ -467,15 +497,17 @@ section[id],#inicio{scroll-margin-top:80px}
   f.addEventListener('submit', function(e){
     e.preventDefault();
     if(b.disabled) return;
-    var datos=new FormData(f);
-    ocupado(true); st.className=''; st.textContent='';
-    enviar('/api/lista',datos).then(function(x){
+    var datos=new FormData(f), m=modo; datos.delete('motivo');
+    f.querySelector('.motivo').disabled=true; ocupado(true); st.className=''; st.textContent='';
+    enviar(T[m].url,datos).then(function(x){
       if(x.ok){
-        pase=x.j.pase||''; f.reset(); ok.hidden=false; f.classList.add('enviado');
+        pase=x.j.pase||''; f.reset(); f.elements.motivo.value=m;
+        okTit.textContent=T[m].okTitulo; okTxt.textContent=T[m].okTexto; okCel.style.display=m==='app'?'flex':'none'; okCel.hidden=m!=='app';
+        okCel.querySelectorAll('.cel-btn').forEach(function(x){x.disabled=false;}); ok.hidden=false; f.classList.add('enviado');
         if(f.getBoundingClientRect().top<0) f.scrollIntoView({block:'start'});
       } else { st.className='error'; st.textContent=x.j.mensaje||FALLO; }
       if(window.turnstile) try{turnstile.reset();}catch(_){}
-      ocupado(false);
+      f.querySelector('.motivo').disabled=false; ocupado(false);
     });
   });
   // El celular se pregunta después: así anotarse lleva solo dos campos.
@@ -550,6 +582,17 @@ wait();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(wa
 (function(){
   var s=document.getElementById('blog'), l=document.getElementById('blog-lista');
   function el(tag,txt){ var e=document.createElement(tag); if(txt) e.textContent=txt; return e; }
+  // La sección aparece tarde y empuja lo que está debajo. Si la persona venía de un link a una sección (#contacto, #consulta, #preguntas)
+  // y todavía no movió la página por su cuenta, se la vuelve a llevar a esa sección.
+  var movio=false;
+  ['wheel','touchmove','keydown','pointerdown'].forEach(function(t){ addEventListener(t,function(){ movio=true; },{passive:true}); });
+  addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('a[href^="#"]')) movio=false; });
+  function mostrar(){
+    var d=!movio&&location.hash.length>1&&document.getElementById(location.hash.slice(1));
+    var llego=d&&Math.abs(d.getBoundingClientRect().top-parseFloat(getComputedStyle(d).scrollMarginTop))<4;
+    s.hidden=false;
+    if(d) d.scrollIntoView({behavior:llego?'instant':'auto'});
+  }
   fetch('/blog/ultimos.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(ps){
     if(!ps.length) return;
     ps.slice(0,3).forEach(function(p){
@@ -559,7 +602,7 @@ wait();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(wa
       d.append(el('span',p.dateText), el('h3',p.title), el('p',p.description));
       a.append(i,d); l.append(a);
     });
-    s.hidden=false;
+    mostrar();
   }).catch(function(){});
 })();
 </script>
