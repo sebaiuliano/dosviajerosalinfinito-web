@@ -168,7 +168,9 @@ section[id],#inicio,#consulta{scroll-margin-top:80px}
 .hero-phone{animation:phoneIn 1.1s cubic-bezier(.2,.8,.2,1) .1s both}
 @keyframes phoneIn{from{opacity:0;transform:translateY(48px) scale(.97)}}
 .chip-wrap{position:absolute;z-index:5}.chip-l{right:calc(100% - 56px);top:250px}.chip-r{right:-36px;top:470px}
-@media (max-width:760px){.chip-l{right:auto;left:-14px;top:240px}.chip-r{left:auto;right:max(-44px,calc((100% - 100vw)/2 + 12px));top:450px}}
+/* Hasta 1200 px no entra al costado del teléfono sin tapar los botones: va encima, como en el celular. */
+@media (max-width:1200px){.chip-l{right:auto;left:-28px;top:240px}}
+@media (max-width:760px){.chip-l{left:-14px}.chip-r{left:auto;right:max(-44px,calc((100% - 100vw)/2 + 12px));top:450px}}
 @media (max-width:380px){.chip-r .spark{display:none}}
 @media (max-width:340px){.chip-l{left:calc((100% - 100vw)/2 + 8px)}.chip-wrap .chip{gap:8px;padding:9px 12px 9px 9px}.chip small{font-size:11.5px}}
 .chip-wrap .float{animation-duration:6s}
